@@ -1,0 +1,16 @@
+CREATE TABLE libros (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    autor VARCHAR(100) NOT NULL,
+    fecha_publicacion DATE,
+    disponible BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE prestamos (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    libro_id BIGINT REFERENCES libros(id),
+    usuario VARCHAR(100) NOT NULL,
+    fecha_prestamo DATE NOT NULL,
+    fecha_devolucion DATE,
+    estado VARCHAR(20) DEFAULT 'Prestado'
+);

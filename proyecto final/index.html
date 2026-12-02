@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Biblioteca Digital</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="script.js"></script>
+
+</head>
+<body>
+
+<div id="loginContainer" class="card">
+
+<h2>Biblioteca Digital</h2>
+
+<input
+type="email"
+id="email"
+placeholder="Correo electrónico"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Contraseña"
+required>
+
+<button onclick="login()">Iniciar Sesión</button>
+
+<button onclick="registrar()">Registrarse</button>
+
+<p id="mensaje"></p>
+
+</div>
+
+<div id="app" style="display:none">
+
+<header>
+<h1>Biblioteca Digital</h1>
+<button onclick="logout()">Cerrar Sesión</button>
+</header>
+
+<section class="card">
+
+<h2>Gestión de Libros</h2>
+
+<form id="formLibro">
+
+<input type="hidden" id="idLibro">
+
+<input
+type="text"
+id="titulo"
+placeholder="Título"
+required>
+
+<input
+type="text"
+id="autor"
+placeholder="Autor"
+required>
+
+<input
+type="date"
+id="fecha">
+
+<button type="submit">
+Guardar Libro
+</button>
+
+</form>
+
+</section>
+
+<section class="card">
+
+<h2>Buscar</h2>
+
+<input
+type="text"
+id="buscar"
+placeholder="Buscar libro">
+
+</section>
+
+<section class="card">
+
+<h2>Libros</h2>
+
+<div class="tabla">
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Título</th>
+<th>Autor</th>
+<th>Fecha</th>
+<th>Disponible</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody id="tablaLibros">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>Registrar Préstamo</h2>
+
+<form id="formPrestamo">
+
+<select id="libroPrestamo"></select>
+
+<input
+type="text"
+id="usuarioPrestamo"
+placeholder="Nombre usuario"
+required>
+
+<button type="submit">
+Registrar Préstamo
+</button>
+
+</form>
+
+</section>
+
+<section class="card">
+
+<h2>Préstamos</h2>
+
+<div class="tabla">
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Libro</th>
+<th>Usuario</th>
+<th>Fecha</th>
+<th>Estado</th>
+<th>Acción</th>
+</tr>
+</thead>
+
+<tbody id="tablaPrestamos">
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+</div>
+
+</body>
+</html>
